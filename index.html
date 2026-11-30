@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Seni Rupa Kelas 3</title>
+<style>
+:root{--biru:#be185d;--hijau:#15803d;--merah:#dc2626;--kuning:#fbbf24;--ungu:#7c3aed;--teks:#3b0a2a;--latar:#fff7f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--latar);color:var(--teks);font-size:18px;line-height:1.5}
+header{background:linear-gradient(120deg,#be185d,#c2410c);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(20px,4.5vw,32px)}
+header p{margin:2px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px;box-shadow:0 2px 8px #0002}
+nav button{white-space:nowrap;flex:1 0 auto}
+main{max-width:900px;margin:auto;padding:16px}
+button{font:inherit;font-weight:bold;border:2px solid #fbcfe8;background:#fff;color:var(--teks);border-radius:12px;padding:9px 15px;cursor:pointer;min-height:46px}
+button:hover:not(:disabled){border-color:var(--biru)}
+button:disabled{cursor:default;opacity:.6}
+button.utama,button.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+input{font:inherit;border:2px solid #f9a8d4;border-radius:10px;padding:8px 10px;max-width:100%}
+input[type=number]{width:105px;text-align:center}
+input[type=range]{width:100%;padding:0}
+.kartu{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #1e3a8a1a}
+h2,h3{margin:0 0 8px;line-height:1.25}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.tengah{justify-content:center;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu{text-align:left;padding:16px}
+.menu span{display:block;font-size:34px}
+.menu small{display:block;font-weight:normal}
+.besar{font-size:clamp(26px,7vw,40px);font-weight:bold;text-align:center;margin:8px 0}
+.info{background:#fef9c3;border-left:6px solid var(--kuning);border-radius:10px;padding:10px 14px;margin:10px 0}
+.umpan{min-height:28px;font-weight:bold;margin:8px 0}
+.benar-t{color:var(--hijau)}.salah-t{color:var(--merah)}
+.blok-wadah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kolom{border:2px dashed #f9a8d4;border-radius:12px;padding:8px}
+.isi{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:96px;margin:8px 0}
+.ratus{width:40px;height:40px;background:repeating-linear-gradient(#0000 0 3px,#fff8 3px 4px),repeating-linear-gradient(90deg,#2563eb 0 3px,#bfdbfe 3px 4px)}
+.puluh{width:6px;height:40px;background:repeating-linear-gradient(#16a34a 0 3px,#bbf7d0 3px 4px)}
+.satu{width:11px;height:11px;background:var(--kuning);border-radius:2px}
+.pm button{min-width:46px}
+table.susun{margin:10px auto;border-collapse:collapse;font-size:30px;font-weight:bold;text-align:center}
+table.susun td,table.susun th{min-width:62px;padding:2px 8px}
+table.susun th{font-size:14px}
+table.susun tr.garis td{border-top:4px solid var(--teks)}
+.kecil{font-size:17px;color:var(--ungu)}
+.array{display:flex;flex-direction:column;gap:6px;align-items:center;margin:12px 0;overflow-x:auto}
+.array div{display:flex;gap:6px}
+.titik{width:22px;height:22px;border-radius:50%;background:var(--ungu);flex:none}
+.piring{border:3px solid #f59e0b;background:#fffbeb;border-radius:16px;padding:8px;min-width:100px;min-height:90px;text-align:center;font-size:22px;max-width:190px}
+.opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.opsi button{text-align:left}
+.opsi button.pilih{background:#fce7f3;border-color:var(--biru)}
+.opsi button.ok{background:#dcfce7;border-color:var(--hijau);opacity:1}
+.opsi button.no{background:#fee2e2;border-color:var(--merah);opacity:1}
+.nomor{display:flex;flex-wrap:wrap;gap:6px}
+.nomor button{min-width:46px;padding:6px}
+.nomor button.isi-j{background:#fce7f3}
+.nomor button.sekarang{background:var(--biru);color:#fff}
+.progres{height:12px;background:#fce7f3;border-radius:9px;overflow:hidden}
+.progres div{height:100%;background:var(--hijau);transition:width .3s}
+.skor{font-size:72px;font-weight:bold;text-align:center;color:var(--biru);line-height:1.1}
+.tabel-wadah{overflow-x:auto}
+table.hasil{width:100%;border-collapse:collapse;font-size:16px}
+table.hasil td,table.hasil th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+@media print{nav,header p,.tanpa-cetak{display:none!important}body{background:#fff;font-size:13px}.kartu{box-shadow:none}header{color:#000;background:none}}
+svg.gbr,canvas{display:block;width:100%;max-width:520px;margin:10px auto;background:#fff;border:2px solid #f9a8d4;border-radius:14px}
+canvas{touch-action:none;cursor:crosshair}
+.warna{width:90px;height:90px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #94a3b8;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pilw{min-width:100px}.bulat{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.contoh{height:70px;border-radius:10px;border:1px solid #94a3b8;margin-bottom:6px}
+input[type=text]{width:260px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎨 Studio Seni Rupa Kelas 3</h1>
+  <p>SDS Harapan Sejahtera • Persiapan ASAS 1 • Tahun Ajaran 2026/2027</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const acak = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const kocok = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=acak(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const aman = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Suara ---------- */
+let suara = true, audio;
+function bunyi(benar){
+  if(!suara) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    (benar?[523,659,784]:[220,180]).forEach((f,i)=>{
+      const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.12;
+      o.frequency.value=f; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.16);
+    });
+  }catch(e){}
+}
+function umpan(el, benar, teks){
+  el.className='umpan '+(benar?'benar-t':'salah-t');
+  el.textContent=(benar?'✅ ':'❌ ')+teks; bunyi(benar);
+}
+/* ---------- Navigasi ---------- */
+const HALAMAN=[['beranda','🏠 Beranda'],['garis','〰️ Garis'],['warna','🌈 Warna'],['komposisi','🖼️ Komposisi'],['tekstur','🧱 Tekstur'],['game','🎮 Game'],['soal','📝 Soal ASAS']];
+function buka(id){
+  $('#nav').innerHTML=HALAMAN.map(([k,t])=>`<button class="${k===id?'aktif':''}" onclick="buka('${k}')">${t}</button>`).join('');
+  RENDER[id](); window.scrollTo(0,0);
+}
+function beranda(){
+  const m=[['garis','〰️','Garis','Titik, jenis garis, dan penggaris'],['warna','🌈','Warna','Warna primer, sekunder, dan maknanya'],
+  ['komposisi','🖼️','Komposisi','Simetris dan asimetris'],['tekstur','🧱','Tekstur','Halus, kasar, nyata, semu, dan frottage'],
+  ['game','🎮','Game Kumpul Bintang','10 tantangan acak'],['soal','📝','Soal ASAS 1','20 pilihan ganda dan 5 isian']];
+  app.innerHTML=`<div class="kartu"><h2>Halo, Seniman Cilik! 👋</h2><p>Pelajari materinya, coba berkarya, mainkan game, lalu kerjakan soal.</p>
+  <button onclick="suara=!suara;this.textContent=suara?'🔊 Suara nyala':'🔇 Suara mati'">${suara?'🔊 Suara nyala':'🔇 Suara mati'}</button></div>
+  <div class="grid">${m.map(x=>`<button class="menu" onclick="buka('${x[0]}')"><span>${x[1]}</span>${x[2]}<small>${x[3]}</small></button>`).join('')}</div>`;
+}
+/* Kanvas: gambar dengan jari atau mouse */
+function pasang(c, gerak){
+  let lalu=null;
+  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left-c.clientLeft)*c.width/c.clientWidth,(e.clientY-r.top-c.clientTop)*c.height/c.clientHeight]};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);lalu=pos(e);gerak('mulai',lalu,lalu)};
+  c.onpointermove=e=>{if(!lalu)return;const p=pos(e);gerak('geser',lalu,p);lalu=p};
+  c.onpointerup=c.onpointercancel=e=>{if(lalu)gerak('selesai',lalu,pos(e));lalu=null};
+}
+function ruas(x,a,b,w,warna){x.strokeStyle=warna;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();}
+
+/* ---------- Garis ---------- */
+const GARIS={
+ vertikal:['Vertikal','M200 25 L200 175','Garis lurus yang arahnya <b>dari atas ke bawah</b>.'],
+ lengkung:['Lengkung berulang','M20 100 Q65 20 110 100 T200 100 T290 100 T380 100','Garis lengkung yang berulang-ulang memberi kesan <b>luwes dan bergerak</b>.'],
+ horizontal:['Horizontal','M30 100 L370 100','(Pengayaan) Garis lurus yang arahnya mendatar.'],
+ diagonal:['Diagonal','M70 175 L330 25','(Pengayaan) Garis lurus yang arahnya miring.'],
+ zigzag:['Zig-zag','M20 140 L80 60 L140 140 L200 60 L260 140 L320 60 L380 140','(Pengayaan) Garis patah-patah yang naik turun.']};
+let titik=1, kv={};
+function garis(){
+ app.innerHTML=`<div class="kartu"><h2>⚫ Dari Titik Menjadi Garis</h2><p>Garis dapat terbentuk dari <b>kumpulan titik-titik</b> yang disambung atau ditarik. Tambahkan titiknya!</p>
+ <svg class="gbr" viewBox="0 0 400 70" id="svgTitik"></svg><div class="info tengah" id="infoTitik"></div>
+ <div class="baris tengah"><button class="utama" onclick="titik=Math.min(60,titik*2);gambarTitik()">Tambah titik ➕</button><button onclick="titik=1;gambarTitik()">Ulangi</button></div></div>
+ <div class="kartu"><h2>〰️ Jenis Garis</h2><p>Tekan nama garis.</p><div class="baris">${Object.entries(GARIS).map(([k,v])=>`<button onclick="jenisGaris('${k}')">${v[0]}</button>`).join('')}</div><div id="jg1"></div></div>
+ <div class="kartu"><h2>📏 Coba Menggambar</h2><p>Geser jari atau mouse di kanvas. Bandingkan hasil dengan dan tanpa <b>penggaris</b>.</p>
+ <div class="baris"><button id="bBebas" class="aktif" onclick="alat(false)">✏️ Tangan bebas</button><button id="bPg" onclick="alat(true)">📏 Pakai penggaris</button><button onclick="bersih()">🗑️ Hapus</button></div>
+ <canvas id="kg" width="520" height="320"></canvas></div>`;
+ titik=1; gambarTitik(); jenisGaris('vertikal');
+ const c=$('#kg'), x=c.getContext('2d'); kv={penggaris:false}; let awal, foto;
+ pasang(c,(fase,a,b)=>{
+  if(fase==='mulai'){awal=a;foto=x.getImageData(0,0,c.width,c.height);return;}
+  if(kv.penggaris){x.putImageData(foto,0,0);ruas(x,awal,b,5,'#be185d');} else ruas(x,a,b,5,'#1e293b');
+ });
+}
+function gambarTitik(){
+ $('#svgTitik').innerHTML=Array.from({length:titik},(_,i)=>`<circle cx="${titik===1?200:20+i*360/(titik-1)}" cy="35" r="6" fill="#be185d"/>`).join('');
+ $('#infoTitik').innerHTML=titik>=60?'Titik-titiknya rapat dan tersambung, jadilah sebuah <b>garis</b>!':`Jumlah titik: ${titik}`;
+}
+function jenisGaris(k){const v=GARIS[k];$('#jg1').innerHTML=`<svg class="gbr" viewBox="0 0 400 200" role="img" aria-label="Garis ${v[0]}"><path d="${v[1]}" fill="none" stroke="#be185d" stroke-width="8" stroke-linecap="round"/></svg><div class="info tengah"><b>${v[0]}:</b> ${v[2]}</div>`;}
+function alat(p){kv.penggaris=p;$('#bPg').className=p?'aktif':'';$('#bBebas').className=p?'':'aktif';}
+function bersih(){const c=$('#kg');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+
+/* ---------- Warna ---------- */
+const WARNA={Merah:'#e11d1d',Kuning:'#facc15',Biru:'#1d4ed8',Hijau:'#16a34a','Jingga (Oranye)':'#f97316',Ungu:'#7e22ce'};
+const CAMPUR={'Biru+Kuning':'Hijau','Kuning+Merah':'Jingga (Oranye)','Biru+Merah':'Ungu'};
+const bulat=n=>`<span class="bulat" style="background:${WARNA[n]}"></span>${n}`;
+let pilihW=[], tantang;
+function warna(){
+ app.innerHTML=`<div class="kartu"><h2>🔴🟡🔵 Warna Primer</h2><p><b>Warna primer</b> atau <b>warna dasar</b> tidak bisa dihasilkan dari campuran warna lain.</p>
+ <div class="baris tengah">${['Merah','Kuning','Biru'].map(n=>`<div><div class="warna" style="background:${WARNA[n]}"></div><b>${n}</b></div>`).join('')}</div></div>
+ <div class="kartu"><h2>🧪 Laboratorium Campur Warna</h2><p><b>Warna sekunder</b> dihasilkan dari campuran <b>dua warna primer</b>. Pilih dua warna!</p>
+ <div class="info" id="misi"></div><div class="baris tengah">${['Merah','Kuning','Biru'].map(n=>`<button class="pilw" onclick="campur('${n}')">${bulat(n)}</button>`).join('')}</div>
+ <div class="baris tengah" id="hasilW"></div><div class="umpan tengah" id="uW"></div><div class="baris tengah"><button onclick="pilihW=[];gambarW()">Kosongkan gelas</button><button class="utama" onclick="misiBaru()">🎯 Tantangan campur</button></div></div>
+ <div class="kartu"><h2>❤️ Makna Warna</h2><button onclick="this.innerHTML='Merah sering digunakan untuk melambangkan <b>keberanian</b> 🦁'">${bulat('Merah')}: apa maknanya? Tekan!</button></div>`;
+ pilihW=[];tantang=null;gambarW();
+}
+function gambarW(){
+ const gelas=i=>`<div class="warna" style="background:${pilihW[i]?WARNA[pilihW[i]]:'#f1f5f9'}">${pilihW[i]?'':'?'}</div>`;
+ const h=pilihW.length===2?CAMPUR[[...pilihW].sort().join('+')]:null;
+ $('#hasilW').innerHTML=`${gelas(0)}<b class="besar">+</b>${gelas(1)}<b class="besar">=</b><div class="warna" style="background:${h?WARNA[h]:'#f1f5f9'}">${h?'':'?'}</div>
+ <p style="width:100%"><b>${h?`${pilihW[0]} + ${pilihW[1]} = ${h}`:pilihW.join(' + ')}</b></p>`;
+ $('#uW').textContent=''; if(!tantang)$('#misi').textContent='Bebas bereksperimen, atau tekan Tantangan campur.';
+ if(h&&tantang) umpan($('#uW'),h===tantang,h===tantang?'Campuranmu tepat!':`Itu menghasilkan ${h}. Coba lagi!`);
+}
+function campur(n){ if(pilihW.length===2)pilihW=[]; if(pilihW.includes(n))return; pilihW.push(n); gambarW(); }
+function misiBaru(){const o=Object.values(CAMPUR).filter(x=>x!==tantang);tantang=o[acak(0,o.length-1)];pilihW=[];$('#misi').innerHTML=`🎯 Buatlah warna ${bulat(tantang)}`;gambarW();}
+
+/* ---------- Komposisi ---------- */
+let komp={kiri:1,kanan:3};
+const pohon=(cx,s)=>`<g transform="translate(${cx} 180) scale(${s})"><rect x="-7" y="-45" width="14" height="45" fill="#92400e"/><circle cy="-65" r="32" fill="#16a34a"/></g>`;
+function komposisi(){
+ app.innerHTML=`<div class="kartu"><h2>🖼️ Apa itu Komposisi?</h2><p><b>Komposisi</b> adalah susunan atau letak benda-benda dalam suatu gambar agar terlihat <b>indah dan seimbang</b>.</p></div>
+ <div class="kartu"><h2>⚖️ Atur Lukisanmu</h2><p>Ubah ukuran pohon di kiri dan kanan.</p><div id="lukis"></div></div>
+ <div class="kartu"><h2>💡 Contoh Asimetris</h2><svg class="gbr" viewBox="0 0 400 200" role="img" aria-label="Gubuk kecil di kiri dan pohon besar di kanan"><rect y="180" width="400" height="20" fill="#a3e635"/>
+ <rect x="65" y="145" width="55" height="35" fill="#d97706"/><path d="M55 145 L92 115 L130 145Z" fill="#7c2d12"/>${pohon(290,1.7)}</svg><p class="tengah">Gubuk <b>kecil</b> di kiri dan pohon <b>besar</b> di kanan.</p></div>`;
+ komp={kiri:1,kanan:3};gambarKomp();
+}
+function gambarKomp(){
+ const sk=[0.7,1.1,1.6], sama=komp.kiri===komp.kanan, nama=['Kecil','Sedang','Besar'];
+ $('#lukis').innerHTML=`<svg class="gbr" viewBox="0 0 400 200" role="img" aria-label="Lukisan dua pohon"><rect y="180" width="400" height="20" fill="#a3e635"/><path d="M200 5 V195" stroke="#94a3b8" stroke-dasharray="6"/>${pohon(100,sk[komp.kiri-1])}${pohon(300,sk[komp.kanan-1])}</svg>
+ ${['kiri','kanan'].map(s=>`<div class="baris tengah"><b>Pohon ${s}:</b>${nama.map((n,i)=>`<button class="${komp[s]===i+1?'aktif':''}" onclick="komp.${s}=${i+1};gambarKomp()">${n}</button>`).join('')}</div>`).join('')}
+ <div class="info tengah">${sama?'Komposisi <b>SIMETRIS</b>: benda kanan dan kiri sama besar (seimbang sempurna).':'Komposisi <b>ASIMETRIS</b>: bagian kanan dan kiri tidak sama besar.'}</div>`;
+}
+
+/* ---------- Tekstur ---------- */
+let frot;
+function tekstur(){
+ const kartu=[['🪟 Kaca','Halus'],['🔲 Lantai keramik','Halus'],['📄 Kertas HVS','Halus'],['🪞 Cermin','Halus'],['🌲 Kulit pohon pinus','Kasar'],['🍈 Kulit durian','Kasar'],['🟤 Kulit salak','Kasar']];
+ app.innerHTML=`<div class="kartu"><h2>✋ Halus atau Kasar?</h2><p><b>Tekstur</b> adalah keadaan permukaan benda ketika kita <b>raba atau lihat</b>. Tebak teksturnya!</p>
+ <div class="grid">${kartu.map((k,i)=>`<div class="kolom tengah"><b>${k[0]}</b><div class="baris tengah">${['Halus','Kasar'].map(t=>`<button onclick="tebak(this,${t===k[1]},${i})">${t}</button>`).join('')}</div><div class="umpan" id="t${i}"></div></div>`).join('')}</div></div>
+ <div class="kartu"><h2>👀 Tekstur Nyata dan Semu</h2><div class="grid">
+ <div class="info"><b>Tekstur Nyata:</b> dilihat dan diraba rasanya <b>sama</b>. Contoh: kulit durian terlihat kasar dan memang kasar.</div>
+ <div class="info"><div class="contoh" role="img" aria-label="Gambar batu bata" style="background:linear-gradient(#fef3c7 3px,#0000 3px) 0 0/100% 23px,linear-gradient(90deg,#fef3c7 3px,#0000 3px) 0 0/50px 46px,linear-gradient(90deg,#fef3c7 3px,#0000 3px) 25px 23px/50px 46px,#b45309"></div><b>Tekstur Semu (Maya):</b> menipu mata. Contoh: kain bergambar batu bata terlihat kasar, padahal <b>halus</b> saat diraba.</div></div></div>
+ <div class="kartu"><h2>🪙 Simulasi Menjiplak (Frottage)</h2><p><b>Frottage</b>: tempelkan kertas di atas benda, misalnya uang koin, lalu <b>arsir dengan pensil</b>. Arsirlah kertas di bawah ini dengan jari atau mouse!</p>
+ <canvas id="kf" width="400" height="400" style="max-width:360px"></canvas><div class="info tengah" id="infoF">Koinnya tersembunyi di bawah kertas…</div><div class="baris tengah"><button onclick="siapFrot()">Kertas baru</button></div></div>`;
+ siapFrot();
+}
+function tebak(b,ok,i){umpan($('#t'+i),ok,ok?'Benar!':'Coba lagi.');}
+function siapFrot(){
+ const c=$('#kf'),x=c.getContext('2d');x.globalCompositeOperation='source-over';x.fillStyle='#fffdf5';x.fillRect(0,0,400,400);
+ // pola timbul koin latihan
+ const m=document.createElement('canvas');m.width=m.height=400;const y=m.getContext('2d');
+ y.strokeStyle=y.fillStyle='#334155';y.lineWidth=14;y.beginPath();y.arc(200,200,150,0,7);y.stroke();
+ for(let i=0;i<48;i++){const a=i*Math.PI/24;y.beginPath();y.arc(200+128*Math.cos(a),200+128*Math.sin(a),5,0,7);y.fill();}
+ y.lineWidth=5;y.beginPath();y.arc(200,200,108,0,7);y.stroke();
+ y.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?22:52;y.lineTo(200+r*Math.cos(a),175+r*Math.sin(a));}y.closePath();y.fill();
+ y.font='bold 42px sans-serif';y.textAlign='center';y.fillText('KOIN',200,275);
+ const pola=x.createPattern(m,'no-repeat');let n=0;
+ pasang(c,(f,a,b)=>{ruas(x,a,b,44,'rgba(100,116,139,0.07)');ruas(x,a,b,44,pola);
+  if(++n===60)$('#infoF').innerHTML='🎉 Pola koin mulai terlihat. Inilah teknik <b>menjiplak (frottage)</b>!';});
+ x.globalAlpha=1;$('#infoF').textContent='Koinnya tersembunyi di bawah kertas…';
+}
+
+/* ---------- Game ---------- */
+let g;
+const BANK=[
+['Warna kuning + biru menjadi ...','Hijau',['Ungu','Jingga']],['Warna merah + kuning menjadi ...','Jingga',['Hijau','Ungu']],['Warna merah + biru menjadi ...','Ungu',['Hijau','Jingga']],
+['Yang termasuk warna primer adalah ...','Biru',['Hijau','Ungu']],['Warna yang melambangkan keberanian adalah ...','Merah',['Biru','Hijau']],
+['Garis lurus dari atas ke bawah disebut garis ...','Vertikal',['Horizontal','Lengkung']],['Garis lengkung berulang memberi kesan ...','Luwes dan bergerak',['Kaku dan keras','Diam dan tenang']],
+['Alat bantu membuat garis lurus yang rapi adalah ...','Penggaris',['Kuas','Penghapus']],['Kumpulan titik yang disambung membentuk ...','Garis',['Warna','Tekstur']],
+['Kanan dan kiri gambar sama besar disebut komposisi ...','Simetris',['Asimetris','Bebas']],['Pohon besar di kanan dan gubuk kecil di kiri termasuk komposisi ...','Asimetris',['Simetris','Sentral']],
+['Permukaan cermin bertekstur ...','Halus',['Kasar','Bergelombang']],['Kulit buah salak bertekstur ...','Kasar',['Halus','Licin']],
+['Terlihat kasar, tetapi halus saat diraba. Ini tekstur ...','Semu',['Nyata','Alami']],['Menjiplak tekstur dengan cara diarsir disebut ...','Frottage',['Melukis','Menempel']]];
+function game(){app.innerHTML=`<div class="kartu tengah"><h2>🎮 Game Kumpul Bintang</h2><p>Jawab 10 tantangan. Jawaban benar mendapat ⭐.</p><button class="utama" onclick="g={s:kocok(BANK).slice(0,10).map(q=>({t:q[0],k:q[1],o:kocok([q[1],...q[2]])})),i:0,b:0,p:null};gambarGame()">Mulai Main ▶</button></div>`;}
+function gambarGame(){
+ if(g.i>=10){app.innerHTML=`<div class="kartu tengah"><h2>${g.b>=8?'🏆 Luar biasa!':g.b>=5?'👏 Bagus!':'💪 Ayo berlatih lagi!'}</h2><div class="skor">${g.b}/10</div><p style="font-size:30px">${'⭐'.repeat(g.b)}</p><button class="utama" onclick="buka('game')">Main lagi</button></div>`;return;}
+ const q=g.s[g.i];
+ app.innerHTML=`<div class="kartu tengah"><p>Tantangan ${g.i+1} dari 10 • ⭐ ${g.b}</p><div class="progres"><div style="width:${g.i*10}%"></div></div><h2 style="margin-top:16px">${q.t}</h2>
+ <div class="opsi">${q.o.map((o,n)=>`<button class="${g.p===null?'':o===q.k?'ok':g.p===n?'no':''}" ${g.p===null?'':'disabled'} onclick="jawabGame(${n})">${o}</button>`).join('')}</div><div class="umpan" id="ug"></div>
+ ${g.p===null?'':'<button class="utama" onclick="g.i++;g.p=null;gambarGame()">Lanjut ▶</button>'}</div>`;
+}
+function jawabGame(n){const q=g.s[g.i],ok=q.o[n]===q.k;if(ok)g.b++;g.p=n;gambarGame();umpan($('#ug'),ok,ok?'Benar! Kamu dapat ⭐':`Jawaban yang benar: ${q.k}`);}
+
+
+/* ---------- Soal ASAS ---------- */
+// [pertanyaan, [pilihan a-d], indeks kunci, pembahasan]
+const PG=[
+['Garis dapat terbentuk dari kumpulan ....',['Titik-titik','Bidang','Warna','Ruang'],0,'Titik-titik yang disambung atau ditarik membentuk garis.'],
+['Garis yang arahnya lurus dari atas ke bawah disebut garis ....',['Horizontal','Vertikal','Diagonal','Zig-zag'],1,'Garis vertikal lurus dari atas ke bawah.'],
+['Garis lengkung yang berulang-ulang biasanya memberikan kesan ....',['Kaku dan keras','Patah-patah','Luwes dan bergerak','Diam dan tenang'],2,'Lengkung berulang memberi kesan luwes dan bergerak.'],
+['Warna dasar yang tidak bisa dihasilkan dari campuran warna lain disebut warna ....',['Sekunder','Primer','Tersier','Netral'],1,'Warna primer disebut juga warna dasar.'],
+['Di bawah ini yang merupakan kelompok warna primer adalah ....',['Merah, Kuning, Biru','Jingga, Hijau, Ungu','Merah, Hijau, Ungu','Kuning, Hijau, Hitam'],0,'Warna primer: merah, kuning, dan biru.'],
+['Apabila warna kuning dicampur dengan warna biru, maka akan menghasilkan warna ....',['Jingga','Hijau','Cokelat','Ungu'],1,'Kuning + Biru = Hijau.'],
+['Warna sekunder adalah warna yang dihasilkan dari campuran ....',['Tiga warna primer','Dua warna primer','Hitam dan putih','Dua warna sekunder'],1,'Warna sekunder berasal dari dua warna primer.'],
+['Warna merah pada sebuah gambar sering digunakan untuk melambangkan ....',['Kesedihan','Keberanian','Kedinginan','Ketenangan'],1,'Merah sering melambangkan keberanian.'],
+['Alat yang paling tepat digunakan untuk menggambar garis lurus dengan rapi adalah ....',['Jangka','Penggaris','Kuas','Pensil warna'],1,'Penggaris membantu membuat garis lurus yang rapi.'],
+['Pencampuran antara warna merah dan kuning akan menghasilkan warna ....',['Hijau','Ungu','Cokelat','Jingga (Oranye)'],3,'Merah + Kuning = Jingga (Oranye).'],
+['Susunan atau letak benda-benda dalam suatu gambar agar terlihat indah dan teratur disebut ....',['Komposisi','Tekstur','Gradasi','Ilustrasi'],0,'Susunan benda dalam gambar disebut komposisi.'],
+['Jika benda di sebelah kanan gambar ukurannya sama besar dengan benda di sebelah kiri, maka susunan ini disebut komposisi ....',['Asimetris','Simetris','Bebas','Abstrak'],1,'Kanan dan kiri sama besar disebut simetris.'],
+['Keadaan permukaan suatu benda ketika kita raba atau kita lihat disebut ....',['Bentuk','Garis','Warna','Tekstur'],3,'Keadaan permukaan benda disebut tekstur.'],
+['Permukaan kaca, lantai keramik, dan cermin memiliki tekstur yang ....',['Kasar','Halus','Bergelombang','Tajam'],1,'Ketiganya bertekstur halus.'],
+['Tekstur yang antara dilihat dan diraba rasanya sama (memang benar-benar kasar atau halus) disebut tekstur ....',['Buatan','Nyata','Maya (semu)','Palsu'],1,'Tekstur nyata: yang dilihat sama dengan yang diraba.'],
+['Contoh benda di alam yang memiliki tekstur permukaan kasar adalah ....',['Kertas HVS','Kaca jendela','Kulit pohon pinus','Permukaan air'],2,'Kulit pohon pinus bertekstur kasar.'],
+['Gambar yang memiliki susunan atau komposisi yang baik akan terlihat ....',['Berantakan','Indah dan seimbang','Menakutkan','Membingungkan'],1,'Komposisi yang baik membuat gambar indah dan seimbang.'],
+['Sebuah lukisan pemandangan memiliki pohon besar di sebelah kanan dan gubuk kecil di sebelah kiri. Ini adalah contoh dari komposisi ....',['Simetris','Sentral','Asimetris','Lingkaran'],2,'Kanan dan kiri tidak sama besar, jadi asimetris.'],
+['Menggambar tekstur sebuah uang koin dengan cara menempelkan kertas di atasnya lalu mengarsirnya dengan pensil disebut teknik ....',['Menjiplak (Frottage)','Melukis','Mewarnai','Menggunting'],0,'Teknik ini disebut menjiplak atau frottage.'],
+['Tekstur pada gambar kain bergambar batu bata yang terlihat kasar namun saat diraba ternyata halus adalah contoh dari tekstur ....',['Asli','Nyata','Semu (maya)','Alami'],2,'Tekstur semu menipu mata.']
+];
+// [pertanyaan, daftar jawaban yang diterima, pembahasan]
+const ISIAN=[
+['Kumpulan dari titik-titik yang disambung atau ditarik akan membentuk sebuah ....',['garis'],'Jawaban: garis.'],
+['Merah, kuning, dan biru adalah warna dasar yang sering disebut juga dengan warna ....',['primer'],'Jawaban: primer.'],
+['Kulit buah durian dan buah salak jika diraba akan terasa ....',['kasar'],'Jawaban: kasar.'],
+['Susunan benda-benda dalam gambar yang bagian kanan dan kirinya tidak sama disebut komposisi ....',['asimetris','a simetris','asimetri'],'Jawaban: asimetris.'],
+['Pencampuran antara warna merah dan biru akan menghasilkan warna ....',['ungu'],'Jawaban: ungu.']
+];
+const BAB=[['Garis',[0,1,2,8,20],'garis'],['Warna',[3,4,5,6,7,9,21,24],'warna'],['Komposisi',[10,11,16,17,23],'komposisi'],['Tekstur',[12,13,14,15,18,19,22],'tekstur']];
+const TOTAL=PG.length+ISIAN.length;
+let u=null; // sesi soal tetap tersimpan saat pindah menu
+
+function soal(){
+  if(u) return u.selesai?hasil():gambarSoal();
+  app.innerHTML=`<div class="kartu"><h2>📝 Soal ASAS 1 SBdP (Seni Rupa) Kelas 3</h2>
+  <p>20 pilihan ganda dan 5 isian singkat.</p>
+  <div class="baris"><label>Nama: <input id="nama" maxlength="60"></label><label>Kelas: <input id="kelas" maxlength="10" style="width:90px"></label></div>
+  <p class="salah-t" id="uMulai"></p>
+  <div class="grid"><button class="menu" onclick="mulaiSoal('latihan')"><span>🌱</span>Mode Latihan<small>Langsung tahu benar atau salah, disertai pembahasan</small></button>
+  <button class="menu" onclick="mulaiSoal('ujian')"><span>🏁</span>Mode Ujian<small>Nilai dan pembahasan muncul setelah selesai</small></button></div></div>`;
+}
+function mulaiSoal(mode){
+  const nama=$('#nama').value.trim();
+  if(!nama){ $('#uMulai').textContent='Tulis namamu dahulu, ya.'; return; }
+  u={mode,nama,kelas:$('#kelas').value.trim(),i:0,j:Array(TOTAL).fill(null),kunci:Array(TOTAL).fill(false),selesai:false};
+  gambarSoal();
+}
+const terisi = x => x!==null && String(x).trim()!=='';
+const rapi = v => String(v).toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(sebuah |warna |komposisi |tekstur )+/,'');
+const terisi2 = x => terisi(x) && String(x).trim()!=='';
+const betul = i => terisi(u.j[i]) && (i<20 ? u.j[i]===PG[i][2] : ISIAN[i-20][1].includes(rapi(u.j[i])));
+function gambarSoal(konfirmasi){
+  const i=u.i, pg=i<20, q=pg?PG[i]:ISIAN[i-20], lat=u.mode==='latihan', kunci=u.kunci[i];
+  const jumlah=u.j.filter(terisi).length;
+  let isi;
+  if(pg){
+    isi=`<div class="opsi">${q[1].map((o,n)=>{let c=u.j[i]===n?'pilih':''; if(kunci) c=n===q[2]?'ok':u.j[i]===n?'no':'';
+      return `<button class="${c}" ${kunci?'disabled':''} onclick="pilih(${n})">${'abcd'[n]}. ${aman(o)}</button>`}).join('')}</div>`;
+  } else {
+    isi=`<div class="baris"><input type="text" id="isian" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawaban isian" value="${aman(u.j[i]??'')}" ${kunci?'readonly':''} oninput="u.j[${i}]=this.value;tandai()">
+    ${lat&&!kunci?'<button class="utama" onclick="periksaIsian()">Periksa</button>':''}</div>`;
+  }
+  app.innerHTML=`<div class="kartu"><div class="baris" style="justify-content:space-between"><b>${aman(u.nama)} • ${lat?'Latihan':'Ujian'}</b><span id="hit">Terjawab ${jumlah}/${TOTAL}</span></div>
+  <div class="progres"><div id="bar" style="width:${jumlah/TOTAL*100}%"></div></div>
+  <h3 style="margin-top:14px">${pg?'A. Pilihan Ganda':'B. Isian Singkat'} — Nomor ${pg?i+1:i-19}</h3><div>${q[0]}</div>${isi}
+  ${kunci?`<div class="info"><b class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅ Benar!':'❌ Belum tepat.'}</b> ${aman(q[pg?3:2])}</div>`:''}
+  <div class="baris" style="justify-content:space-between"><button ${i===0?'disabled':''} onclick="u.i--;gambarSoal()">◀ Sebelumnya</button>
+  ${i<TOTAL-1?'<button class="utama" onclick="u.i++;gambarSoal()">Berikutnya ▶</button>':''}</div></div>
+  <div class="kartu"><div class="nomor">${u.j.map((v,n)=>`<button id="no${n}" class="${n===i?'sekarang':terisi(v)?'isi-j':''}" onclick="u.i=${n};gambarSoal()">${n<20?n+1:'B'+(n-19)}</button>`).join('')}</div>
+  <div class="baris tengah">${konfirmasi?`<div class="info">Masih ada <b>${TOTAL-jumlah}</b> soal belum dijawab. Tetap selesai?<div class="baris tengah"><button onclick="gambarSoal()">Kembali mengerjakan</button><button class="utama" onclick="akhiri()">Ya, selesai</button></div></div>`
+  :'<button class="utama" onclick="cobaSelesai()">✔ Selesai & Lihat Nilai</button>'}</div></div>`;
+}
+function tandai(){
+  const n=u.j.filter(terisi).length; $('#hit').textContent=`Terjawab ${n}/${TOTAL}`; $('#bar').style.width=n/TOTAL*100+'%';
+}
+function pilih(n){
+  u.j[u.i]=n; if(u.mode==='latihan'){ u.kunci[u.i]=true; bunyi(betul(u.i)); } gambarSoal();
+}
+function periksaIsian(){
+  if(!terisi(u.j[u.i])) return; u.kunci[u.i]=true; bunyi(betul(u.i)); gambarSoal();
+}
+function cobaSelesai(){
+  if(u.j.every(terisi)) akhiri(); else { gambarSoal(true); window.scrollTo(0,document.body.scrollHeight); }
+}
+function akhiri(){ u.selesai=true; u.waktu=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); hasil(); window.scrollTo(0,0); }
+function hasil(){
+  const semua=[...Array(TOTAL).keys()], b=semua.filter(betul).length, nilai=Math.round(b/TOTAL*100);
+  const tampil=(i,v)=>!terisi(v)?'(kosong)':i<20?`${'abcd'[v]}. ${aman(PG[i][1][v])}`:aman(v);
+  app.innerHTML=`<div class="kartu tengah"><h2>Hasil ${u.mode==='latihan'?'Latihan':'Ujian'}</h2><p><b>${aman(u.nama)}</b>${u.kelas?' • Kelas '+aman(u.kelas):''} • ${u.waktu}</p>
+  <div class="skor">${nilai}</div><p>Benar ${b} dari ${TOTAL} soal</p><p>${nilai>=85?'🏆 Luar biasa!':nilai>=70?'👏 Bagus, terus tingkatkan!':'💪 Tetap semangat, pelajari lagi materinya.'}</p></div>
+  <div class="kartu"><h3>📊 Capaian per Materi</h3><div class="tabel-wadah"><table class="hasil"><tr><th>Materi</th><th>Benar</th><th class="tanpa-cetak">Belajar lagi</th></tr>
+  ${BAB.map(x=>`<tr><td>${x[0]}</td><td>${x[1].filter(betul).length} / ${x[1].length}</td><td class="tanpa-cetak"><button onclick="buka('${x[2]}')">Buka materi</button></td></tr>`).join('')}</table></div></div>
+  <div class="kartu"><h3>🔍 Pembahasan</h3><div class="tabel-wadah"><table class="hasil"><tr><th>No</th><th>Jawabanmu</th><th>Pembahasan</th></tr>
+  ${semua.map(i=>`<tr><td>${i<20?i+1:'B'+(i-19)}</td><td class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅':'❌'} ${tampil(i,u.j[i])}</td><td>${aman(i<20?PG[i][3]:ISIAN[i-20][2])}</td></tr>`).join('')}</table></div>
+  <div class="baris tengah tanpa-cetak"><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button><button class="utama" onclick="u=null;soal()">Ulangi / siswa berikutnya</button></div></div>`;
+}
+
+const RENDER={beranda,garis,warna,komposisi,tekstur,game,soal};
+buka('beranda');
+</script>
+</body>
+</html>
